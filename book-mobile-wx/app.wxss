@@ -1,0 +1,143 @@
+/* 全局样式 */
+page {
+  background-color: #f5f5f5;
+  font-size: 28rpx;
+  color: #333333;
+  box-sizing: border-box;
+}
+
+/* 主题色 */
+.theme-color {
+  color: #409EFF;
+}
+
+.theme-bg {
+  background-color: #409EFF;
+}
+
+/* 通用按钮 - 主要 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80rpx;
+  background-color: #409EFF;
+  color: #ffffff;
+  font-size: 30rpx;
+  border-radius: 12rpx;
+  border: none;
+  line-height: 80rpx;
+  text-align: center;
+  padding: 0 30rpx;
+}
+
+.btn-primary:active {
+  opacity: 0.8;
+}
+
+/* 通用按钮 - 次要 */
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80rpx;
+  background-color: #ffffff;
+  color: #409EFF;
+  font-size: 30rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid #409EFF;
+  line-height: 80rpx;
+  text-align: center;
+  padding: 0 30rpx;
+}
+
+.btn-secondary:active {
+  background-color: #ecf5ff;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  margin: 20rpx 24rpx;
+  padding: 24rpx;
+  overflow: hidden;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+  color: #999999;
+  font-size: 28rpx;
+}
+
+.empty-state .empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.4;
+}
+
+.empty-state .empty-text {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* 加载更多 */
+.load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0;
+  color: #999999;
+  font-size: 26rpx;
+}
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  font-size: 22rpx;
+  border-radius: 8rpx;
+  margin-right: 12rpx;
+}
+
+.tag-primary {
+  background-color: #ecf5ff;
+  color: #409EFF;
+}
+
+.tag-success {
+  background-color: #f0f9eb;
+  color: #67c23a;
+}
+
+.tag-warning {
+  background-color: #fdf6ec;
+  color: #e6a23c;
+}
+
+.tag-danger {
+  background-color: #fef0f0;
+  color: #f56c6c;
+}
+
+/* 一行省略 */
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 两行省略 */
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}

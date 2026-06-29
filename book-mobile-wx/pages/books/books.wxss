@@ -1,0 +1,125 @@
+/* 书籍列表样式 */
+.page-container {
+  padding-bottom: 20rpx;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 20rpx 24rpx;
+  background-color: #ffffff;
+}
+
+.search-input-box {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  background-color: #f5f5f5;
+  border-radius: 36rpx;
+  padding: 0 28rpx;
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  height: 72rpx;
+}
+
+/* 分类标签 */
+.category-scroll {
+  background-color: #ffffff;
+  padding: 0 24rpx 16rpx;
+  white-space: nowrap;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.category-item {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  font-size: 26rpx;
+  color: #666666;
+  background-color: #f5f5f5;
+  border-radius: 28rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.category-item.active {
+  background-color: #ecf5ff;
+  color: #409EFF;
+  font-weight: 500;
+}
+
+/* 书籍卡片 */
+.book-card {
+  margin: 16rpx 24rpx;
+}
+
+.book-card-inner {
+  display: flex;
+}
+
+.book-cover {
+  width: 160rpx;
+  height: 210rpx;
+  border-radius: 12rpx;
+  background-color: #f0f0f0;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.book-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.book-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  line-height: 1.4;
+}
+
+.book-author {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.book-publisher {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.book-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.book-stock {
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.book-stock.in-stock {
+  background-color: #f0f9eb;
+  color: #67c23a;
+}
+
+.book-stock.out-stock {
+  background-color: #fef0f0;
+  color: #f56c6c;
+}

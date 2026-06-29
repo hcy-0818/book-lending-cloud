@@ -1,0 +1,89 @@
+<!-- 书籍详情 -->
+<wxs module="U">
+  var first = function(s) { return (s || '?')[0]; }
+  module.exports = { first: first };
+</wxs>
+<view class="page-container">
+  <!-- 书籍信息 -->
+  <view class="book-header">
+    <image class="book-cover-lg" src="{{book.image}}" mode="aspectFill" style="{{book.image ? '' : 'background:#C0C4CC;width:240rpx;height:320rpx;'}}" />
+    <view class="book-header-info">
+      <text class="book-name-lg">{{book.name}}</text>
+      <text class="book-author-lg">作者：{{book.author}}</text>
+      <text class="book-meta">出版社：{{book.publisher}}</text>
+      <text class="book-meta">位置：{{book.location || '图书馆三楼'}}</text>
+      <text class="book-stock-status {{book.stock > 0 ? 'in-stock' : 'out-stock'}}">
+        {{book.stock > 0 ? '库存 ' + book.stock + ' 本' : '已借完'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 书籍介绍 -->
+  <view class="card">
+    <view class="section-title">
+      <text class="title-text">📖 书籍介绍</text>
+    </view>
+    <text class="book-desc">{{book.description || '暂无介绍'}}</text>
+  </view>
+
+  <!-- 评论区 -->
+  <view class="card">
+    <view class="section-title">
+      <text class="title-text">💬 评论 ({{comments.length}})</text>
+    </view>
+    <view wx:if="{{comments.length === 0}}" class="empty-state">
+      <text class="empty-text">暂无评论，快来发表第一条评论吧</text>
+    </view>
+    <view wx:for="{{comments}}" wx:key="id" class="comment-item">
+      <view class="comment-header">
+        <view wx:if="{{!item.avatar}}" class="comment-avatar" style="background:#C0C4CC;display:flex;align-items:center;justify-content:center;width:70rpx;height:70rpx;border-radius:50%;"><text style="font-size:28rpx;color:#fff;">{{U.first(item.nickname || item.username)}}</text></view>
+        <image wx:else class="comment-avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="comment-user-info">
+          <text class="comment-nickname">{{item.nickname || item.username}}</text>
+          <text class="comment-time">{{item.createTime}}</text>
+        </view>
+      </view>
+      <text class="comment-content">{{item.content}}</text>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-placeholder"></view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bottom-comment-input" bindtap="focusComment">
+      <text class="comment-placeholder">发表评论...</text>
+    </view>
+    <view class="bottom-buttons">
+      <button class="btn-favorite {{isFavorited ? 'favorited' : ''}}" bindtap="toggleFavorite">
+        {{isFavorited ? '❤️ 已收藏' : '🤍 收藏'}}
+      </button>
+      <button class="btn-borrow" bindtap="borrowBook" disabled="{{book.stock <= 0}}">
+        {{book.stock > 0 ? '我要借书' : '暂不可借'}}
+      </button>
+    </view>
+  </view>
+</view>
+
+<!-- 评论输入弹窗 -->
+<view class="comment-modal {{showCommentModal ? 'show' : ''}}" catchtap="hideCommentModal">
+  <view class="comment-modal-content" catchtap="stopPropagation">
+    <view class="comment-modal-header">
+      <text class="modal-title">发表评论</text>
+      <text class="modal-close" bindtap="hideCommentModal">✕</text>
+    </view>
+    <textarea
+      class="comment-textarea"
+      placeholder="请输入评论内容..."
+      value="{{commentContent}}"
+      bindinput="onCommentInput"
+      maxlength="500"
+      auto-height="true"
+    />
+    <view class="comment-modal-footer">
+      <text class="comment-count">{{commentContent.length}}/500</text>
+      <button class="btn-submit" bindtap="submitComment">发表</button>
+    </view>
+  </view>
+</view>

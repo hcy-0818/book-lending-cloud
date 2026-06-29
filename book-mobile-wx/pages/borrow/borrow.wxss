@@ -1,0 +1,107 @@
+/* 借阅记录样式 */
+.page-container {
+  min-height: 100vh;
+}
+
+/* Tab 切换 */
+.tab-bar {
+  display: flex;
+  background-color: #ffffff;
+  padding: 0 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  font-size: 30rpx;
+  color: #666666;
+  padding: 24rpx 0;
+  position: relative;
+}
+
+.tab-item.active {
+  color: #409EFF;
+  font-weight: 600;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  background-color: #409EFF;
+  border-radius: 2rpx;
+}
+
+/* 借阅卡片 */
+.borrow-card {
+  margin: 16rpx 24rpx;
+}
+
+.borrow-card-inner {
+  display: flex;
+}
+
+.borrow-book-cover {
+  width: 130rpx;
+  height: 175rpx;
+  border-radius: 10rpx;
+  background-color: #f0f0f0;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.borrow-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.borrow-book-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.borrow-time {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.borrow-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.borrow-status {
+  font-size: 24rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 8rpx;
+}
+
+.borrow-status.status-borrowing {
+  background-color: #fdf6ec;
+  color: #e6a23c;
+}
+
+.borrow-status.status-returned {
+  background-color: #f0f9eb;
+  color: #67c23a;
+}
+
+.btn-return {
+  height: 54rpx;
+  line-height: 54rpx;
+  font-size: 24rpx;
+  background-color: #ffffff;
+  color: #409EFF;
+  border: 2rpx solid #409EFF;
+  border-radius: 28rpx;
+  padding: 0 24rpx;
+}

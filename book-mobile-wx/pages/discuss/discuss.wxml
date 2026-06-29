@@ -1,0 +1,47 @@
+<!-- 讨论社区 -->
+<view class="page-container">
+  <!-- 分类标签 -->
+  <view class="category-bar">
+    <scroll-view class="category-scroll" scroll-x="true" enable-flex="true">
+      <view class="category-list">
+        <view
+          class="category-item {{currentCategory === item.value ? 'active' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="value"
+          data-category="{{item.value}}"
+          bindtap="onCategoryChange"
+        >{{item.label}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 话题列表 -->
+  <view wx:if="{{topicList.length === 0 && !loading}}" class="empty-state">
+    <text class="empty-text">暂无讨论话题</text>
+  </view>
+
+  <view wx:for="{{topicList}}" wx:key="id" class="card topic-card" data-topic-id="{{item.id}}" bindtap="goDetail">
+    <view class="topic-card-inner">
+      <image class="topic-cover" src="{{item.image}}" mode="aspectFill" style="{{item.image ? '' : 'background:#C0C4CC;width:120rpx;height:120rpx;'}}" />
+      <view class="topic-info">
+        <text class="topic-title ellipsis-2">{{item.title}}</text>
+        <view class="topic-meta">
+          <text class="topic-category-tag tag tag-primary">{{item.categoryName || item.category}}</text>
+          <view class="topic-stats">
+            <text class="topic-stat">💬 {{item.commentCount || 0}}</text>
+            <text class="topic-stat">👍 {{item.likeCount || 0}}</text>
+          </view>
+        </view>
+        <text class="topic-time">{{item.createTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view wx:if="{{loading}}" class="load-more">
+    <text>加载中...</text>
+  </view>
+  <view wx:elif="{{!hasMore && topicList.length > 0}}" class="load-more">
+    <text>没有更多了</text>
+  </view>
+</view>

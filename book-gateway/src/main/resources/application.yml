@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: book-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        # 用户服务
+        - id: user-service
+          uri: lb://book-service-user
+          predicates:
+            - Path=/api/user/**
+        # 书籍服务
+        - id: book-service
+          uri: lb://book-service-book
+          predicates:
+            - Path=/api/book/**
+        # 借阅服务
+        - id: borrow-service
+          uri: lb://book-service-borrow
+          predicates:
+            - Path=/api/borrow/**
+        # 讨论服务
+        - id: discuss-service
+          uri: lb://book-service-discuss
+          predicates:
+            - Path=/api/discuss/**
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+
+logging:
+  level:
+    com.booklend: debug

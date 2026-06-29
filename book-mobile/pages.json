@@ -1,0 +1,96 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "图书借阅"
+      }
+    },
+    {
+      "path": "pages/books/books",
+      "style": {
+        "navigationBarTitleText": "书籍列表"
+      }
+    },
+    {
+      "path": "pages/discuss/discuss",
+      "style": {
+        "navigationBarTitleText": "讨论社区"
+      }
+    },
+    {
+      "path": "pages/borrow/borrow",
+      "style": {
+        "navigationBarTitleText": "借阅记录"
+      }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
+    },
+    {
+      "path": "pages/book-detail/book-detail",
+      "style": {
+        "navigationBarTitleText": "书籍详情"
+      }
+    },
+    {
+      "path": "pages/topic-detail/topic-detail",
+      "style": {
+        "navigationBarTitleText": "主题详情"
+      }
+    },
+    {
+      "path": "pages/search/search",
+      "style": {
+        "navigationBarTitleText": "搜索"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarBackgroundColor": "#409EFF",
+    "navigationBarTitleText": "图书借阅",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#409EFF",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tabbar/home.png",
+        "selectedIconPath": "static/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/books/books",
+        "text": "书籍",
+        "iconPath": "static/tabbar/books.png",
+        "selectedIconPath": "static/tabbar/books-active.png"
+      },
+      {
+        "pagePath": "pages/discuss/discuss",
+        "text": "讨论",
+        "iconPath": "static/tabbar/discuss.png",
+        "selectedIconPath": "static/tabbar/discuss-active.png"
+      },
+      {
+        "pagePath": "pages/borrow/borrow",
+        "text": "借阅",
+        "iconPath": "static/tabbar/borrow.png",
+        "selectedIconPath": "static/tabbar/borrow-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "static/tabbar/profile.png",
+        "selectedIconPath": "static/tabbar/profile-active.png"
+      }
+    ]
+  }
+}

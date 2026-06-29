@@ -1,0 +1,53 @@
+<!-- 借阅记录 -->
+<view class="page-container">
+  <!-- Tab 切换 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{currentTab === 'borrowing' ? 'active' : ''}}"
+      data-tab="borrowing"
+      bindtap="switchTab"
+    >借阅中</view>
+    <view
+      class="tab-item {{currentTab === 'returned' ? 'active' : ''}}"
+      data-tab="returned"
+      bindtap="switchTab"
+    >已归还</view>
+  </view>
+
+  <!-- 借阅列表 -->
+  <view wx:if="{{recordList.length === 0 && !loading}}" class="empty-state">
+    <text class="empty-text">
+      {{currentTab === 'borrowing' ? '暂无借阅记录' : '暂无归还记录'}}
+    </text>
+  </view>
+
+  <view wx:for="{{recordList}}" wx:key="id" class="card borrow-card">
+    <view class="borrow-card-inner">
+      <image class="borrow-book-cover" src="{{item.bookImage}}" mode="aspectFill" style="{{item.bookImage ? '' : 'background:#C0C4CC;width:120rpx;height:160rpx;'}}" />
+      <view class="borrow-info">
+        <text class="borrow-book-name ellipsis">{{item.bookName}}</text>
+        <text class="borrow-time">借阅时间：{{item.borrowTime || item.createTime}}</text>
+        <text class="borrow-time" wx:if="{{item.returnTime}}">归还时间：{{item.returnTime}}</text>
+        <view class="borrow-bottom">
+          <text class="borrow-status {{currentTab === 'borrowing' ? 'status-borrowing' : 'status-returned'}}">
+            {{currentTab === 'borrowing' ? '借阅中' : '已归还'}}
+          </text>
+          <button
+            wx:if="{{currentTab === 'borrowing'}}"
+            class="btn-return"
+            data-id="{{item.id}}"
+            bindtap="returnBook"
+          >还书</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view wx:if="{{loading}}" class="load-more">
+    <text>加载中...</text>
+  </view>
+  <view wx:elif="{{!hasMore && recordList.length > 0}}" class="load-more">
+    <text>没有更多了</text>
+  </view>
+</view>

@@ -1,0 +1,61 @@
+<!-- 首页 -->
+<view class="page-container">
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar" bindtap="goSearch">
+    <view class="search-input-placeholder">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索书籍...</text>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-section" wx:if="{{banners.length > 0}}">
+    <swiper indicator-dots autoplay interval="3000" duration="500" circular style="height:300rpx;">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <view wx:if="{{item.imageUrl}}" style="width:100%;height:100%;">
+          <image src="{{item.imageUrl}}" mode="aspectFill" style="width:100%;height:300rpx;"/>
+        </view>
+        <view wx:else style="width:100%;height:300rpx;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-size:36rpx;">
+          轮播图 {{index+1}}
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 公告列表 -->
+  <view class="card notice-section">
+    <view class="section-title">
+      <text class="title-text">📢 公告</text>
+    </view>
+    <view wx:if="{{notices.length === 0}}" class="empty-state">
+      <text class="empty-text">暂无公告</text>
+    </view>
+    <view wx:for="{{notices}}" wx:key="id" class="notice-item">
+      <view class="notice-header" data-index="{{index}}" bindtap="toggleNotice">
+        <text class="notice-title ellipsis">{{item.title}}</text>
+        <text class="notice-arrow">{{index === expandedNoticeIndex ? '∧' : '∨'}}</text>
+      </view>
+      <view class="notice-content {{index === expandedNoticeIndex ? 'show' : 'hide'}}">
+        <text class="notice-text">{{item.content}}</text>
+        <text class="notice-time">{{item.createTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 借阅须知 -->
+  <view class="card rules-section">
+    <view class="section-title">
+      <text class="title-text">📋 借阅须知</text>
+    </view>
+    <view wx:if="{{rules.length === 0}}" class="empty-state">
+      <text class="empty-text">暂无借阅须知</text>
+    </view>
+    <view wx:for="{{rules}}" wx:key="id" class="rule-item">
+      <view class="rule-index">{{index + 1}}</view>
+      <view class="rule-content">
+        <text class="rule-title">{{item.title}}</text>
+        <text class="rule-desc">{{item.content}}</text>
+      </view>
+    </view>
+  </view>
+</view>

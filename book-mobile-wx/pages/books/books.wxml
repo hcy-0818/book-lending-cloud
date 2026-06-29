@@ -1,0 +1,57 @@
+<!-- 书籍列表 -->
+<view class="page-container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-box" bindtap="goSearch">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索书名或作者" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" />
+    </view>
+  </view>
+
+  <!-- 分类标签 -->
+  <scroll-view class="category-scroll" scroll-x="true" enable-flex="true">
+    <view class="category-list">
+      <view
+        class="category-item {{currentCategory === '' ? 'active' : ''}}"
+        data-category=""
+        bindtap="onCategoryChange"
+      >全部</view>
+      <view
+        class="category-item {{currentCategory === item.value ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="id"
+        data-category="{{item.value}}"
+        bindtap="onCategoryChange"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 书籍列表 -->
+  <view wx:if="{{bookList.length === 0 && !loading}}" class="empty-state">
+    <text class="empty-text">暂无数据</text>
+  </view>
+
+  <view wx:for="{{bookList}}" wx:key="id" class="card book-card" data-book-id="{{item.id}}" bindtap="goDetail">
+    <view class="book-card-inner">
+      <image class="book-cover" src="{{item.image}}" mode="aspectFill" style="{{item.image ? '' : 'background:#C0C4CC;width:120rpx;height:160rpx;'}}" />
+      <view class="book-info">
+        <text class="book-name ellipsis">{{item.name}}</text>
+        <text class="book-author ellipsis">{{item.author}}</text>
+        <text class="book-publisher ellipsis">{{item.publisher}}</text>
+        <view class="book-status-row">
+          <text class="book-stock {{item.stock > 0 ? 'in-stock' : 'out-stock'}}">
+            {{item.stock > 0 ? '可借 ' + item.stock + ' 本' : '已借完'}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view wx:if="{{loading}}" class="load-more">
+    <text>加载中...</text>
+  </view>
+  <view wx:elif="{{!hasMore && bookList.length > 0}}" class="load-more">
+    <text>没有更多了</text>
+  </view>
+</view>

@@ -1,0 +1,285 @@
+/* 书籍详情样式 */
+.page-container {
+  padding-bottom: 20rpx;
+}
+
+/* 书籍头部 */
+.book-header {
+  display: flex;
+  background-color: #ffffff;
+  padding: 30rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.book-cover-lg {
+  width: 220rpx;
+  height: 300rpx;
+  border-radius: 16rpx;
+  background-color: #f0f0f0;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15);
+}
+
+.book-header-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  overflow: hidden;
+}
+
+.book-name-lg {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333333;
+  line-height: 1.3;
+}
+
+.book-author-lg {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.book-meta {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.book-stock-status {
+  font-size: 24rpx;
+  align-self: flex-start;
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.book-stock-status.in-stock {
+  background-color: #f0f9eb;
+  color: #67c23a;
+}
+
+.book-stock-status.out-stock {
+  background-color: #fef0f0;
+  color: #f56c6c;
+}
+
+/* 区块标题 */
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.title-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* 书籍介绍 */
+.book-desc {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.8;
+}
+
+/* 评论列表 */
+.comment-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.comment-item:last-child {
+  border-bottom: none;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.comment-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.comment-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.comment-nickname {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.comment-time {
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 4rpx;
+}
+
+.comment-content {
+  font-size: 27rpx;
+  color: #444444;
+  line-height: 1.6;
+}
+
+/* 底部占位 */
+.bottom-placeholder {
+  height: 120rpx;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  z-index: 100;
+}
+
+.bottom-comment-input {
+  flex: 1;
+  height: 70rpx;
+  background-color: #f5f5f5;
+  border-radius: 35rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+  margin-right: 16rpx;
+}
+
+.comment-placeholder {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.bottom-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.btn-favorite {
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 24rpx;
+  background-color: #f5f5f5;
+  color: #666666;
+  border-radius: 32rpx;
+  padding: 0 20rpx;
+  margin-right: 12rpx;
+  border: none;
+}
+
+.btn-favorite.favorited {
+  background-color: #fef0f0;
+  color: #f56c6c;
+}
+
+.btn-borrow {
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 24rpx;
+  background-color: #409EFF;
+  color: #ffffff;
+  border-radius: 32rpx;
+  padding: 0 24rpx;
+  border: none;
+}
+
+.btn-borrow[disabled] {
+  background-color: #cccccc;
+  color: #ffffff;
+}
+
+/* 评论弹窗 */
+.comment-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+}
+
+.comment-modal.show {
+  display: flex;
+}
+
+.comment-modal-content {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 30rpx 24rpx;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+}
+
+.comment-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.modal-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.modal-close {
+  font-size: 32rpx;
+  color: #999999;
+  padding: 10rpx;
+}
+
+.comment-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.comment-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+
+.comment-count {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.btn-submit {
+  height: 64rpx;
+  line-height: 64rpx;
+  background-color: #409EFF;
+  color: #ffffff;
+  font-size: 26rpx;
+  border-radius: 32rpx;
+  padding: 0 32rpx;
+  border: none;
+}
